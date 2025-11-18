@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>My Movie Collection</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>My Movie Collection</h1>
+    <p class="welcome">Welcome! Browse the movies using the buttons below.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <button id="btnAll">View All Movies</button>
+      <button id="btnClassics">View Classic Movies</button>
+      <button id="btnGenres">View Genres</button>
+    </section>
+
+    <section id="output" class="output">
+      <!-- Dynamic content inserted here -->
+    </section>
+  </main>
+
+  <footer>
+    <small>Built with Node.js & Express</small>
+  </footer>
+
+  <script>
+    // Utility to create an element with classes and text
+    function el(tag, className = '', text = '') {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text) e.textContent = text;
+      return e;
+    }
+
+    const output = document.getElementById('output');
+    const btnAll = document.getElementById('btnAll');
+    const btnClassics = document.getElementById('btnClassics');
+    const btnGenres = document.getElementById('btnGenres');
+
+    // Generic fetch helper with error handling
+    async function fetchJson(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`Server returned ${res.status}`);
+        }
+        return await res.json();
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    // Display list of movies
+    function showMovies(movies) {
+      output.innerHTML = '';
+      if (!movies || movies.length === 0) {
+        output.appendChild(el('p', 'empty', 'No movies to display.'));
+        return;
+      }
+
+      const grid = el('div', 'movies-grid');
+      movies.forEach(m => {
+        const card = el('div', 'movie-card');
+
+        const header = el('div', 'movie-title');
+        header.appendChild(el('h3', '', m.title));
+        const year = el('span', 'year', String(m.releaseYear));
+        header.appendChild(year);
+
+        const meta = el('div', 'movie-meta');
+        meta.appendChild(el('p', '', `Genre: ${m.genre}`));
+        meta.appendChild(el('p', '', `Director: ${m.director}`));
+
+        // Classic badge
+        if (m.isClassic) {
+          const badge = el('span', 'badge', 'CLASSIC');
+          header.appendChild(badge);
+        }
+
+        card.appendChild(header);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+
+      output.appendChild(grid);
+    }
+
+    // Display genres with counts
+    function showGenres(data) {
+      output.innerHTML = '';
+      if (!data || !Array.isArray(data.genres) || data.genres.length === 0) {
+        output.appendChild(el('p', 'empty', 'No genres to display.'));
+        return;
+      }
+
+      const list = el('ul', 'genre-list');
+      data.genres.forEach(g => {
+        const li = el('li', 'genre-item');
+        li.appendChild(el('strong', '', g.name));
+        li.appendChild(el('span', 'g-count', `Movies: ${g.movieCount}`));
+        list.appendChild(li);
+      });
+
+      output.appendChild(list);
+    }
+
+    // Button handlers
+    btnAll.addEventListener('click', async () => {
+      output.innerHTML = '<p class="loading">Loading all movies…</p>';
+      try {
+        const movies = await fetchJson('/movies');
+        showMovies(movies);
+      } catch (err) {
+        output.innerHTML = `<p class="error">Error fetching movies: ${err.message}</p>`;
+      }
+    });
+
+    btnClassics.addEventListener('click', async () => {
+      output.innerHTML = '<p class="loading">Loading classic movies…</p>';
+      try {
+        const classics = await fetchJson('/movies/classics');
+        showMovies(classics);
+      } catch (err) {
+        output.innerHTML = `<p class="error">Error fetching classics: ${err.message}</p>`;
+      }
+    });
+
+    btnGenres.addEventListener('click', async () => {
+      output.innerHTML = '<p class="loading">Loading genres…</p>';
+      try {
+        const data = await fetchJson('/movies/genres');
+        showGenres(data);
+      } catch (err) {
+        output.innerHTML = `<p class="error">Error fetching genres: ${err.message}</p>`;
+      }
+    });
+
+    // On page load, show all movies by default
+    document.addEventListener('DOMContentLoaded', () => {
+      btnAll.click();
+    });
+  </script>
+</body>
+</html>

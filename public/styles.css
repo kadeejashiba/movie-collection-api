@@ -1,0 +1,113 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #1f6feb;
+  --muted: #666;
+  --badge-bg: #ffd700;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #111;
+  padding-bottom: 40px;
+}
+
+header {
+  background: linear-gradient(90deg, rgba(31,111,235,0.08), rgba(31,111,235,0.02));
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+h1 { margin: 0; font-size: 1.8rem; }
+.welcome { margin: 6px 0 0; color: var(--muted); }
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 18px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: var(--card);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(16,24,40,0.03);
+}
+button:hover { transform: translateY(-1px); }
+
+.output {
+  max-width: 1000px;
+  margin: 18px auto;
+  padding: 0 16px;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.movie-card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 1px 4px rgba(16,24,40,0.03);
+}
+
+.movie-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.movie-title h3 { margin: 0; font-size: 1.05rem; }
+.year { color: var(--muted); font-size: 0.95rem; margin-left: 8px; }
+
+.badge {
+  background: var(--badge-bg);
+  color: #111;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-left: 12px;
+}
+
+.movie-meta { margin-top: 10px; color: #333; font-size: 0.95rem; }
+.movie-meta p { margin: 4px 0; }
+
+.genre-list { list-style: none; padding: 0; margin-top: 12px; }
+.genre-item {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.04);
+  margin-bottom: 8px;
+}
+
+.g-count { color: var(--muted); font-size: 0.95rem; }
+
+.loading { color: var(--muted); }
+.error { color: red; }
+.empty { color: var(--muted); }
+
+footer {
+  text-align:center;
+  color: var(--muted);
+  margin-top: 26px;
+}
